@@ -4,7 +4,7 @@ layout: post
 title: I planted 7 bugs in my Terraform for local LLMs to find. The best find was one I didn't plant.
 subtitle: Ornith, Inkling and two Qwens on a MacBook M5 Pro, a larger model in the cloud as a yardstick, and the fix nobody got right
 tags: [terraform, security, llm, open-weights, strands-agents, aws]
-cover-img: /assets/img/local-terraform-reviewer/cover.png
+cover-img: /assets/img/local-terraform-reviewer/cover.jpg
 permalink: /local-terraform-reviewer/
 render_with_liquid: false
 ---
