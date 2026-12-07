@@ -86,7 +86,9 @@ ul.toc {
 /* Table of contents placement:
    - narrow screens: full width at the top of the post (above)
    - from 500px: floated right inside the text, a third of the column
-   - from 1280px: out of the column, in the right margin, sticky while scrolling
+   - from 1240px: out of the column, in the right margin, sticky while scrolling
+     (1240 is the narrowest width where the full 14rem TOC still fits beside the 706px text
+     column with a 2rem gap; below 1200 the column widens to col-lg-10 and there is no room)
      (the negative right margin equals width + gap, so it takes no room from the text) */
 @media (min-width: 500px) {
   ul.toc {
@@ -95,7 +97,7 @@ ul.toc {
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1240px) {
   ul.toc {
     /* centred in the free space on the right of the column, but never more than
        6rem from the text: (free space - width) / 2, clamped to 2rem..6rem */
