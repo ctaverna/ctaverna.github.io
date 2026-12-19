@@ -1,0 +1,20 @@
+# The projects of the "Projects" menu. A page that sets `project: <key>` and `layout: project`
+# gets the project's side menu, and the project's logo in the round picture of the navigation bar.
+repolapse:
+  title: repolapse
+  tagline: Git history as a city
+  logo: /assets/img/repolapse/logo.png
+  links:
+    - title: Overview
+      url: /projects/repolapse/
+    - title: Install
+      url: /projects/repolapse/install/
+    - title: Gallery
+      url: /projects/repolapse/gallery/
+  external:
+    - title: Source on GitHub
+      url: https://github.com/ctaverna/repolapse
+    - title: Web player
+      url: https://ctaverna.github.io/repolapse/play/
+    - title: Releases
+      url: https://github.com/ctaverna/repolapse/releases

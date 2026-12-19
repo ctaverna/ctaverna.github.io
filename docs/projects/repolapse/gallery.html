@@ -1,0 +1,57 @@
+---
+layout: project
+project: repolapse
+wide: true
+title: repolapse gallery
+subtitle: Git histories of well-known projects, replayed as cities
+permalink: /projects/repolapse/gallery/
+css:
+  - /assets/css/repolapse.css
+js:
+  - /assets/js/repolapse-gallery.js
+---
+
+<div id="rl-gallery" class="rl-gallery" data-thumbs="{{ '/assets/img/repolapse/gallery/' | relative_url }}">
+
+  <section class="rl-stage" aria-label="Player">
+    <div class="rl-head">
+      <h2 id="rl-name">Loading…</h2>
+      <button type="button" id="rl-full" class="rl-fullbtn" hidden>Full screen</button>
+    </div>
+    <div class="rl-frame" id="rl-frame">
+      <iframe id="rl-player" title="Replay of a Git history" allow="fullscreen" allowfullscreen
+              referrerpolicy="no-referrer"></iframe>
+    </div>
+    <div class="rl-now" aria-live="polite">
+      <p id="rl-meta" class="rl-meta"></p>
+      <p id="rl-summary"></p>
+      <p id="rl-watch" class="rl-watch"></p>
+      <p class="rl-links">
+        <a id="rl-repo" href="#" hidden></a>
+        <label class="rl-auto"><input type="checkbox" id="rl-next" checked> Play the next history when this one ends</label>
+      </p>
+      <p class="rl-foot">Every history is made from a public repository by <code>repolapse export</code> and holds no email addresses. To suggest one, or to ask for a removal, see the <a href="https://github.com/ctaverna/repolapse-gallery">gallery repository</a>.</p>
+    </div>
+  </section>
+
+  <aside class="rl-list" aria-label="Histories">
+    <div class="rl-tools">
+      <label class="rl-search"><span class="rl-sr">Search</span>
+        <input type="search" id="rl-filter" placeholder="Search histories" autocomplete="off"></label>
+      <label>Sort by
+        <select id="rl-sort">
+          <option value="featured">Featured</option>
+          <option value="commits">Most commits</option>
+          <option value="authors">Most authors</option>
+          <option value="newest">Most recent</option>
+          <option value="oldest">Oldest first</option>
+        </select></label>
+      <span id="rl-count" class="rl-meta" role="status"></span>
+    </div>
+    <p id="rl-error" class="rl-error" role="alert" hidden></p>
+    <ul id="rl-grid" class="rl-grid"></ul>
+  </aside>
+
+  <noscript><p>The gallery needs JavaScript to play the histories.</p></noscript>
+</div>
+

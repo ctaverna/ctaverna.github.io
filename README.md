@@ -22,8 +22,17 @@ copies of the theme's files, so after updating the theme compare them with the n
 - `docs/_layouts/post.html` — tags moved to the header, "Read next" instead of Previous/Next;
 - `docs/_includes/header.html` — tags after the post date;
 - `docs/_includes/social-share.html` — adds Bluesky, Hacker News and "copy link".
+- `docs/_includes/nav.html` — inside a project section the round picture is the project's logo.
 
 `docs/_includes/read-next.html` is the site's own (related posts by shared tags).
+
+## Project sections
+
+A project (for now `repolapse`) lives under `docs/projects/<name>/`. Its pages use `layout: project` and
+`project: <name>`: they get a wide column, the project's side menu and its logo in the navigation bar.
+The menu and the logo are in `docs/_data/projects.yml`; the "Projects" menu in `docs/_config.yml` lists
+the projects. `docs/_layouts/project.html`, `docs/_includes/project-nav.html` and
+`docs/assets/css/repolapse.css` are the site's own.
 
 ## Local preview
 

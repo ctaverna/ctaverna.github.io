@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="repolapse logo: a small pixel-art skyline at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111a3d"/>
+      <stop offset="0.65" stop-color="#5a4a8a"/>
+      <stop offset="1" stop-color="#e8825a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#sky)"/>
+  <rect x="46" y="9" width="8" height="8" fill="#ffd98a"/>
+  <rect x="44" y="11" width="12" height="4" fill="#ffd98a"/>
+  <rect x="48" y="7" width="4" height="12" fill="#ffd98a"/>
+  <!-- towers -->
+  <rect x="4" y="34" width="9" height="16" fill="#3b3560"/>
+  <rect x="14" y="22" width="8" height="28" fill="#4a4378"/>
+  <rect x="18" y="16" width="1" height="6" fill="#4a4378"/>
+  <rect x="23" y="30" width="10" height="20" fill="#34506a"/>
+  <rect x="34" y="12" width="9" height="38" fill="#5b4478"/>
+  <rect x="37" y="7" width="3" height="5" fill="#5b4478"/>
+  <rect x="44" y="28" width="8" height="22" fill="#3d5f58"/>
+  <rect x="53" y="36" width="8" height="14" fill="#4a4378"/>
+  <!-- lit windows -->
+  <g fill="#ffd35a">
+    <rect x="6" y="38" width="2" height="2"/><rect x="10" y="44" width="2" height="2"/>
+    <rect x="16" y="26" width="2" height="2"/><rect x="19" y="32" width="2" height="2"/><rect x="16" y="40" width="2" height="2"/>
+    <rect x="25" y="34" width="2" height="2"/><rect x="29" y="40" width="2" height="2"/>
+    <rect x="36" y="16" width="2" height="2"/><rect x="40" y="22" width="2" height="2"/><rect x="36" y="30" width="2" height="2"/><rect x="40" y="38" width="2" height="2"/>
+    <rect x="46" y="32" width="2" height="2"/><rect x="49" y="40" width="2" height="2"/>
+    <rect x="55" y="40" width="2" height="2"/>
+  </g>
+  <!-- street -->
+  <rect y="50" width="64" height="14" fill="#23222f"/>
+  <g fill="#ffd35a"><rect x="4" y="56" width="6" height="1"/><rect x="18" y="56" width="6" height="1"/><rect x="32" y="56" width="6" height="1"/><rect x="46" y="56" width="6" height="1"/></g>
+  <rect x="10" y="52" width="5" height="2" fill="#6ee7b7"/>
+  <rect x="40" y="58" width="5" height="2" fill="#ff7a90"/>
+</svg>

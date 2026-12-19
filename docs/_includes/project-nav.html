@@ -1,0 +1,19 @@
+{%- assign proj = site.data.projects[page.project] -%}
+<nav class="rl-side" aria-label="{{ proj.title }}">
+  <a class="rl-side-head" href="{{ proj.links.first.url | relative_url }}">
+    <img src="{{ proj.logo | relative_url }}" alt="" width="40" height="40">
+    <span><strong>{{ proj.title }}</strong><small>{{ proj.tagline }}</small></span>
+  </a>
+  <ul class="rl-side-links">
+    {%- for link in proj.links -%}
+      <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+  {%- if proj.external -%}
+    <ul class="rl-side-links rl-side-external">
+      {%- for link in proj.external -%}
+        <li><a href="{{ link.url }}">{{ link.title }} <span aria-hidden="true">↗</span></a></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</nav>

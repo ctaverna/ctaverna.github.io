@@ -1,0 +1,180 @@
+// The repolapse gallery: a player in an iframe and a grid of histories.
+// The list and the files stay in the repolapse-gallery repository; this page only reads them.
+// All text from index.json is set with textContent, never as HTML.
+(function () {
+  'use strict';
+
+  var PLAYER = 'https://ctaverna.github.io/repolapse/play/';
+  // To try a player built on this computer: gallery/?player=http://127.0.0.1:PORT/ (local addresses only).
+  var asked = new URLSearchParams(location.search).get('player');
+  if (asked && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(asked)) PLAYER = asked;
+  var FONT = '12'; // a small font gives the player more cells and a sharper picture
+  var DATA = 'https://ctaverna.github.io/repolapse-gallery/gallery/';
+  var PLAYER_ORIGIN = new URL(PLAYER).origin;
+
+  var root = document.getElementById('rl-gallery');
+  if (!root) return;
+  var thumbs = root.getAttribute('data-thumbs');
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $('rl-player');
+  var frameBox = $('rl-frame');
+  var grid = $('rl-grid');
+  var els = {
+    name: $('rl-name'), meta: $('rl-meta'), summary: $('rl-summary'), watch: $('rl-watch'),
+    full: $('rl-full'), repo: $('rl-repo'), next: $('rl-next'), filter: $('rl-filter'),
+    sort: $('rl-sort'), count: $('rl-count'), error: $('rl-error')
+  };
+
+  var entries = [];   // in the order of index.json
+  var shown = [];     // after filter and sort
+  var current = null;
+  // What the visitor chose in the player's panel; carried over to the next history.
+  var choices = { scenery: '', hud: '' };
+
+  function slug(e) { return e.file.replace(/\.json(\.gz)?$/, ''); }
+
+  function years(e) {
+    var a = e.first.slice(0, 4), b = e.last.slice(0, 4);
+    return a === b ? a : a + '–' + b;
+  }
+
+  function describe(e) {
+    return e.commits.toLocaleString('en') + ' commits · ' + e.authors.toLocaleString('en') +
+      ' authors · ' + years(e);
+  }
+
+  function playerUrl(e, embed) {
+    var u = new URL(PLAYER);
+    if (embed) { u.searchParams.set('embed', '1'); u.searchParams.set('options', '1'); u.searchParams.set('font', FONT); }
+    Object.keys(choices).forEach(function (k) { if (choices[k]) u.searchParams.set(k, choices[k]); });
+    u.searchParams.set('src', DATA + encodeURIComponent(e.file));
+    return u.href;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function card(e) {
+    var li = el('li');
+    var a = el('a', 'rl-card');
+    a.href = '#' + encodeURIComponent(slug(e));
+    a.setAttribute('data-slug', slug(e));
+    var img = el('img');
+    img.src = thumbs + encodeURIComponent(slug(e)) + '.jpg';
+    img.alt = '';
+    img.width = 800; img.height = 420; img.loading = 'lazy';
+    var body = el('span', 'rl-card-body');
+    body.append(el('strong', 'rl-card-title', e.name),
+      el('span', 'rl-meta', describe(e) + (e.anonymized ? ' · anonymized' : '')),
+      el('span', 'rl-card-text', e.summary || ''));
+    a.append(img, body);
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      select(e, true);
+    });
+    li.append(a);
+    return li;
+  }
+
+  function mark() {
+    var active = null;
+    Array.prototype.forEach.call(grid.querySelectorAll('.rl-card'), function (a) {
+      var on = current && a.getAttribute('data-slug') === slug(current);
+      if (on) { a.setAttribute('aria-current', 'true'); active = a; } else a.removeAttribute('aria-current');
+    });
+    // Keep the playing card in view inside the scrolling list (only the list moves, not the page).
+    if (active && grid.scrollHeight > grid.clientHeight) {
+      var top = active.parentNode.offsetTop; // the grid is position: relative
+      if (top < grid.scrollTop || top + active.offsetHeight > grid.scrollTop + grid.clientHeight) {
+        grid.scrollTop = Math.max(0, top - 8);
+      }
+    }
+  }
+
+  function select(e, scroll) {
+    current = e;
+    els.name.textContent = e.name;
+    els.meta.textContent = describe(e);
+    els.summary.textContent = e.summary || '';
+    els.watch.textContent = e.watch ? 'Watch for: ' + e.watch : '';
+    els.full.hidden = !frameBox.requestFullscreen;
+    if (/^https:\/\//.test(e.url)) {
+      els.repo.href = e.url;
+      els.repo.textContent = e.url.replace(/^https:\/\//, '').replace(/\/+$/, '');
+      els.repo.hidden = false;
+    } else { els.repo.hidden = true; }
+    frame.src = playerUrl(e, true);
+    history.replaceState(null, '', '#' + encodeURIComponent(slug(e)));
+    mark();
+    // On a narrow screen the player is above the list: bring it back into view.
+    if (scroll && window.matchMedia && window.matchMedia('(max-width: 991px)').matches) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      frame.parentNode.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }
+  }
+
+  function render() {
+    var q = els.filter.value.trim().toLowerCase();
+    shown = entries.filter(function (e) {
+      return !q || (e.name + ' ' + (e.summary || '') + ' ' + (e.watch || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    var by = els.sort.value;
+    var order = {
+      commits: function (a, b) { return b.commits - a.commits; },
+      authors: function (a, b) { return b.authors - a.authors; },
+      newest: function (a, b) { return b.last.localeCompare(a.last); },
+      oldest: function (a, b) { return a.first.localeCompare(b.first); }
+    }[by];
+    if (order) shown = shown.slice().sort(order);
+    grid.textContent = '';
+    shown.forEach(function (e) { grid.append(card(e)); });
+    els.count.textContent = shown.length === entries.length
+      ? entries.length + ' histories'
+      : shown.length + ' of ' + entries.length + ' histories';
+    mark();
+  }
+
+  function list(v) { return typeof v === 'string' && v.length <= 80 && /^[a-z, ]*$/i.test(v) ? v : ''; }
+
+  window.addEventListener('message', function (ev) {
+    if (ev.origin !== PLAYER_ORIGIN || ev.source !== frame.contentWindow || !ev.data) return;
+    var d = ev.data;
+    if (d.type === 'repolapse-options') {
+      choices.scenery = list(d.scenery);
+      choices.hud = list(d.hud);
+      return;
+    }
+    if (d.type !== 'repolapse-ended' || !els.next.checked || shown.length < 2) return;
+    var i = shown.findIndex(function (e) { return current && slug(e) === slug(current); });
+    select(shown[(i + 1) % shown.length], false);
+  });
+
+  // Full screen: the frame fills the screen; Esc (or the same button) goes back to the page.
+  els.full.addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else frameBox.requestFullscreen();
+  });
+
+  els.filter.addEventListener('input', render);
+  els.sort.addEventListener('change', render);
+
+  fetch(DATA + 'index.json')
+    .then(function (r) { if (!r.ok) throw new Error('index.json: ' + r.status); return r.json(); })
+    .then(function (data) {
+      if (data.version !== 1 || !Array.isArray(data.entries)) throw new Error('unknown format');
+      entries = data.entries;
+      if (!entries.length) { els.name.textContent = 'No histories yet'; return; }
+      render();
+      var wanted = decodeURIComponent(location.hash.slice(1));
+      select(entries.find(function (e) { return slug(e) === wanted; }) || entries[0], false);
+    })
+    .catch(function (err) {
+      els.name.textContent = 'The list could not be loaded';
+      els.error.textContent = String(err.message || err);
+      els.error.hidden = false;
+    });
+})();
