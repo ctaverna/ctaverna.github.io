@@ -1,0 +1,15 @@
+---
+layout: base
+---
+{% comment %}
+  A page of a project section: a static small title (no collapsing header), a wide column with the project's side menu (_data/projects.yml).
+  Set `project: <key>` in the page. `wide: true` lets the content use all the width (the gallery).
+{% endcomment %}
+
+<main class="rl-shell rl-layout{% if page.wide %} rl-layout-wide{% endif %}">
+  {% include project-nav.html %}
+  <div class="rl-content">
+    <h1 class="rl-title">{{ page.title | strip_html }}</h1>
+    {{ content }}
+  </div>
+</main>

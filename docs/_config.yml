@@ -69,6 +69,8 @@ plugins:
 
 navbar-links:
   About me: "about"
+  Projects:
+    - repolapse: "projects/repolapse/"
 #  Resources:
 #    - Beautiful Jekyll: "https://beautifuljekyll.com"
 #    - Learn markdown: "https://www.markdowntutorial.com/"
