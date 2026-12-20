@@ -52,7 +52,8 @@ body:has(.rl-gallery) footer { display: none; }
 .rl-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .rl-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 .5rem; }
 .rl-head h2 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
-.rl-fullbtn { flex: none; border: 1px solid #0B66C3; background: #fff; color: #0B66C3; border-radius: 4px;
+.rl-head-actions { display: flex; gap: .5rem; flex: none; }
+.rl-fullbtn { flex: none; text-decoration: none; display: inline-block; border: 1px solid #0B66C3; background: #fff; color: #0B66C3; border-radius: 4px;
   padding: .2rem .8rem; font-size: .85rem; cursor: pointer; }
 .rl-fullbtn:hover { background: #0B66C3; color: #fff; }
 .rl-frame { position: relative; flex: 1 1 auto; min-height: 0; background: #0b0f1a; border-radius: 6px; overflow: hidden; }

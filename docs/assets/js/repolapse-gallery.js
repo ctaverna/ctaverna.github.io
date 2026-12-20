@@ -21,13 +21,14 @@
   var grid = $('rl-grid');
   var els = {
     name: $('rl-name'), meta: $('rl-meta'), summary: $('rl-summary'), watch: $('rl-watch'),
-    full: $('rl-full'), repo: $('rl-repo'), next: $('rl-next'), filter: $('rl-filter'),
+    full: $('rl-full'), open: $('rl-open'), repo: $('rl-repo'), next: $('rl-next'), filter: $('rl-filter'),
     sort: $('rl-sort'), count: $('rl-count'), error: $('rl-error')
   };
 
   var entries = [];   // in the order of index.json
   var shown = [];     // after filter and sort
   var current = null;
+  var live = {};      // the choices of the visitor for the history on show (not carried to the next)
 
   function slug(e) { return e.file.replace(/\.json(\.gz)?$/, ''); }
 
@@ -43,10 +44,14 @@
 
   function playerUrl(e, embed) {
     var u = new URL(PLAYER);
-    if (embed) { u.searchParams.set('embed', '1'); u.searchParams.set('options', '1'); u.searchParams.set('font', FONT); }
+    if (embed) { u.searchParams.set('embed', '1'); u.searchParams.set('options', '1'); u.searchParams.set('controls', '1'); u.searchParams.set('font', FONT); }
     // Each history starts as the gallery's index says (style, scenery, hud); the visitor's own
     // choices in the player's panel are not carried over to the next one.
-    ['style', 'scenery', 'hud'].forEach(function (k) { if (list(e[k])) u.searchParams.set(k, e[k]); });
+    // In a new tab, what the visitor chose for this history in the panel is kept.
+    ['style', 'scenery', 'hud'].forEach(function (k) {
+      var v = (!embed && k in live) ? live[k] : e[k];
+      if (list(v)) u.searchParams.set(k, v);
+    });
     u.searchParams.set('src', DATA + encodeURIComponent(e.file));
     return u.href;
   }
@@ -102,11 +107,14 @@
 
   function select(e, scroll) {
     current = e;
+    live = {};
     track('repolapse_play', { history: slug(e), how: scroll ? 'chosen' : 'auto' });
     els.name.textContent = e.name;
     els.meta.textContent = describe(e);
     els.summary.textContent = e.summary || '';
     els.watch.textContent = e.watch ? 'Watch for: ' + e.watch : '';
+    els.open.href = playerUrl(e, false);
+    els.open.hidden = false;
     els.full.hidden = !frameBox.requestFullscreen;
     if (/^https:\/\//.test(e.url)) {
       els.repo.href = e.url;
@@ -149,10 +157,17 @@
   window.addEventListener('message', function (ev) {
     if (ev.origin !== PLAYER_ORIGIN || ev.source !== frame.contentWindow || !ev.data) return;
     var d = ev.data;
+    if (d.type === 'repolapse-options' && current) {
+      ['style', 'scenery', 'hud'].forEach(function (k) { live[k] = list(d[k]); });
+      els.open.href = playerUrl(current, false);
+      return;
+    }
     if (d.type !== 'repolapse-ended' || !els.next.checked || shown.length < 2) return;
     var i = shown.findIndex(function (e) { return current && slug(e) === slug(current); });
     select(shown[(i + 1) % shown.length], false);
   });
+
+  els.open.addEventListener('click', function () { track('repolapse_open_in_player', { history: current ? slug(current) : '' }); });
 
   // Full screen: the frame fills the screen; Esc (or the same button) goes back to the page.
   els.full.addEventListener('click', function () {

@@ -16,7 +16,10 @@ js:
   <section class="rl-stage" aria-label="Player">
     <div class="rl-head">
       <h2 id="rl-name">Loading…</h2>
-      <button type="button" id="rl-full" class="rl-fullbtn" hidden>Full screen</button>
+      <span class="rl-head-actions">
+        <a id="rl-open" class="rl-fullbtn" href="#" target="_blank" rel="noopener" hidden>Open in player</a>
+        <button type="button" id="rl-full" class="rl-fullbtn" hidden>Full screen</button>
+      </span>
     </div>
     <div class="rl-frame" id="rl-frame">
       <iframe id="rl-player" title="Replay of a Git history" allow="fullscreen" allowfullscreen
