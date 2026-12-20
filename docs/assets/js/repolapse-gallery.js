@@ -52,6 +52,9 @@
       var v = (!embed && k in live) ? live[k] : e[k];
       if (list(v)) u.searchParams.set(k, v);
     });
+    if (typeof e.duration === 'number' && e.duration > 0 && e.duration <= 600) {
+      u.searchParams.set('duration', String(e.duration));
+    }
     u.searchParams.set('src', DATA + encodeURIComponent(e.file));
     return u.href;
   }
