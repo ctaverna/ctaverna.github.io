@@ -1,16 +1,30 @@
 # The projects of the "Projects" menu. A page that sets `project: <key>` and `layout: project`
 # gets the project's side menu, and the project's logo in the round picture of the navigation bar.
+# A link may have `children`: they are shown under it while the visitor is in that part of the section.
 repolapse:
   title: repolapse
-  tagline: Git history as a city
+  tagline: Time-lapse for Git repositories
   logo: /assets/img/repolapse/logo.png
   links:
     - title: Overview
       url: /projects/repolapse/
     - title: Install
       url: /projects/repolapse/install/
+    - title: Views
+      url: /projects/repolapse/views/
+      children:
+        - title: Skyline
+          url: /projects/repolapse/views/skyline/
+        - title: Treemap
+          url: /projects/repolapse/views/treemap/
+        - title: Petri
+          url: /projects/repolapse/views/petri/
     - title: Gallery
       url: /projects/repolapse/gallery/
+    - title: Share your history
+      url: /projects/repolapse/share/
+    - title: Reference
+      url: /projects/repolapse/reference/
   external:
     - title: Source on GitHub
       url: https://github.com/ctaverna/repolapse

@@ -6,7 +6,15 @@
   </a>
   <ul class="rl-side-links">
     {%- for link in proj.links -%}
-      <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- if link.children and page.url contains link.url -%}
+          <ul class="rl-side-sub">
+            {%- for sub in link.children -%}
+              <li><a href="{{ sub.url | relative_url }}"{% if page.url == sub.url %} aria-current="page"{% endif %}>{{ sub.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
     {%- endfor -%}
   </ul>
   {%- if proj.external -%}
