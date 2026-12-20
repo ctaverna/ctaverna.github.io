@@ -73,8 +73,8 @@ The replay takes 60 seconds, then the last picture stays on screen for three sec
 No repository at hand? Replay one from the gallery. This downloads a small history file and plays it, with no Git needed:
 
 ```bash
-curl -O https://ctaverna.github.io/repolapse-gallery/gallery/flask.json.gz
-repolapse flask.json.gz
+curl -O https://ctaverna.github.io/repolapse-gallery/gallery/bitcoin-2009-2012.json.gz
+repolapse --style petri bitcoin-2009-2012.json.gz
 ```
 
 You can also give the address of a public repository. repolapse clones it into a temporary folder, without file contents, and removes the folder at the end:
