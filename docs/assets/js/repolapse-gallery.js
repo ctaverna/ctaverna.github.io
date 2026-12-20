@@ -28,8 +28,6 @@
   var entries = [];   // in the order of index.json
   var shown = [];     // after filter and sort
   var current = null;
-  // What the visitor chose in the player's panel; carried over to the next history.
-  var choices = { scenery: '', hud: '' };
 
   function slug(e) { return e.file.replace(/\.json(\.gz)?$/, ''); }
 
@@ -46,7 +44,9 @@
   function playerUrl(e, embed) {
     var u = new URL(PLAYER);
     if (embed) { u.searchParams.set('embed', '1'); u.searchParams.set('options', '1'); u.searchParams.set('font', FONT); }
-    Object.keys(choices).forEach(function (k) { if (choices[k]) u.searchParams.set(k, choices[k]); });
+    // Each history starts as the gallery's index says (style, scenery, hud); the visitor's own
+    // choices in the player's panel are not carried over to the next one.
+    ['style', 'scenery', 'hud'].forEach(function (k) { if (list(e[k])) u.searchParams.set(k, e[k]); });
     u.searchParams.set('src', DATA + encodeURIComponent(e.file));
     return u.href;
   }
@@ -95,8 +95,14 @@
     }
   }
 
+  // A count for Google Analytics (already on the page). Only the name of the history is sent.
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+
   function select(e, scroll) {
     current = e;
+    track('repolapse_play', { history: slug(e), how: scroll ? 'chosen' : 'auto' });
     els.name.textContent = e.name;
     els.meta.textContent = describe(e);
     els.summary.textContent = e.summary || '';
@@ -143,11 +149,6 @@
   window.addEventListener('message', function (ev) {
     if (ev.origin !== PLAYER_ORIGIN || ev.source !== frame.contentWindow || !ev.data) return;
     var d = ev.data;
-    if (d.type === 'repolapse-options') {
-      choices.scenery = list(d.scenery);
-      choices.hud = list(d.hud);
-      return;
-    }
     if (d.type !== 'repolapse-ended' || !els.next.checked || shown.length < 2) return;
     var i = shown.findIndex(function (e) { return current && slug(e) === slug(current); });
     select(shown[(i + 1) % shown.length], false);
@@ -156,7 +157,7 @@
   // Full screen: the frame fills the screen; Esc (or the same button) goes back to the page.
   els.full.addEventListener('click', function () {
     if (document.fullscreenElement) document.exitFullscreen();
-    else frameBox.requestFullscreen();
+    else { frameBox.requestFullscreen(); track('repolapse_fullscreen'); }
   });
 
   els.filter.addEventListener('input', render);

@@ -91,9 +91,18 @@ Give dates with a time, as above. A date alone means "that day at the current ti
 |---|---|
 | `--since DATE`, `--until DATE` | replay only a window of the history |
 | `--duration SECONDS` | length of the replay (default 60) |
-| `--scenery LIST` | `all`, `none`, or a list of `trees`, `weather`, `traffic` |
-| `--hud LIST` | panels to draw: `all`, `none`, or a list of `board`, `calendar`, `details`, `summary` |
+| `--style NAME` | `skyline` (the default), `treemap` or `petri`: see [the three views]({{ '/projects/repolapse/views/' | relative_url }}) |
+| `--scenery LIST` | what the style draws to look alive: `all`, `none`, or a list of the names of that style |
+| `--hud LIST` | panels to draw, the same for every style: `all`, `none`, or a list of `header`, `board`, `calendar`, `ticker`, `summary` |
 | `--color MODE` | `auto`, `truecolor`, `256`, `16` or `none`, if the colours look wrong |
+
+For example, the same history as a map, with only the header and the ticker:
+
+```bash
+repolapse --style treemap --hud header,ticker MY_REPO
+```
+
+All options are in the [reference]({{ '/projects/repolapse/reference/' | relative_url }}).
 
 Three commands are worth knowing:
 
@@ -103,7 +112,7 @@ repolapse snapshot --at 2012-01-05 MY_REPO       # a single frame, to look at on
 repolapse export -o my.json.gz MY_REPO           # a history file you can share
 ```
 
-`export` writes a file with no email addresses, no full hashes and no local paths. Add `--anonymize` to also replace author, directory and file names by labels, so you can share the shape of a private project and not its names. The file plays in the browser at [the web player](https://ctaverna.github.io/repolapse/play/).
+`export` writes a file with no email addresses, no full hashes and no local paths. Add `--anonymize` to also replace author, directory and file names by labels, so you can share the shape of a private project and not its names. The file plays in the browser at [the web player](https://ctaverna.github.io/repolapse/play/). To show it to other people with a link, even for a private repository, see [Share your history]({{ '/projects/repolapse/share/' | relative_url }}).
 
 ## Something wrong?
 
