@@ -9,11 +9,11 @@ css:
 ---
 
 <div class="rl-hero">
-  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/img/repolapse/poster.jpg' | relative_url }}"
-         aria-label="Forty years of Go in eight seconds: a city grows from a single building site in 1972 to a skyline in 2012">
-    <source src="{{ '/assets/img/repolapse/hero.mp4' | relative_url }}" type="video/mp4">
+  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/img/repolapse/three-views-poster.jpg' | relative_url }}"
+         aria-label="The first years of Bitcoin replayed three times: as a city skyline, as a treemap and as colonies in a petri dish">
+    <source src="{{ '/assets/img/repolapse/three-views.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <p class="rl-caption">Skyline view: the history of Go, from Brian Kernighan's "hello, world" (dated 1972) to Go 1.0 (2012), in eight seconds.</p>
+  <p class="rl-caption">Bitcoin from 2009 to 2012, replayed as a skyline, then as a treemap, then as a petri dish: five seconds each.</p>
 </div>
 
 <p class="rl-actions">
@@ -22,7 +22,7 @@ css:
   <a class="btn btn-outline-secondary" href="https://github.com/ctaverna/repolapse">Source on GitHub</a>
 </p>
 
-repolapse turns the history of a Git repository into a time-lapse. The commits play in order and the project grows on screen: files appear, change and go quiet, and every author has a colour. You can draw it as a city skyline, as a treemap or as colonies in a petri dish.
+repolapse turns the history of a Git repository into a time-lapse. The commits play in order and the project grows on screen: files appear, change and go quiet, and every author has a colour. You choose how to draw it: a city skyline, where directories are buildings that rise floor by floor; a treemap, where files are tiles on a map; or a petri dish, where groups of files are colonies that grow and drift.
 
 repolapse is one binary that reads `git log` and draws the replay in your terminal. There is no server and no account. A history can also be exported to a small file and played in the browser, which is how the [gallery]({{ '/projects/repolapse/gallery/' | relative_url }}) works.
 
@@ -35,14 +35,6 @@ repolapse is one binary that reads `git log` and draws the replay in your termin
 - **Shareable files.** `repolapse export` writes a history as a JSON file with no email addresses, no full hashes and no local paths. Anyone can play it in the browser, also for a private repository: see [Share your history]({{ '/projects/repolapse/share/' | relative_url }}).
 
 ## Three ways to see a history
-
-<div class="rl-hero">
-  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/img/repolapse/three-views-poster.jpg' | relative_url }}"
-         aria-label="The first years of Bitcoin replayed three times: as a city skyline, as a treemap and as colonies in a petri dish">
-    <source src="{{ '/assets/img/repolapse/three-views.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <p class="rl-caption">Bitcoin from 2009 to 2012, replayed as a skyline, then as a treemap, then as a petri dish: five seconds each.</p>
-</div>
 
 Click a view to read about it.
 
@@ -58,7 +50,7 @@ Three of the stories in the gallery. Click one to watch it.
 
 <ul class="rl-strip">
   <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#sqlite"><img src="{{ '/assets/img/repolapse/gallery/sqlite.jpg' | relative_url }}" alt="SQLite as a city: the test directory is a skyscraper" loading="lazy"><span>SQLite: a skyscraper of tests</span></a></li>
-  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#terraform-2016-2017"><img src="{{ '/assets/img/repolapse/gallery/terraform-2016-2017.jpg' | relative_url }}" alt="Terraform as a city after its providers left" loading="lazy"><span>Terraform: the providers move out</span></a></li>
+  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#cpython-1990-2000"><img src="{{ '/assets/img/repolapse/gallery/cpython-1990-2000.jpg' | relative_url }}" alt="The first ten years of Python as a treemap" loading="lazy"><span>Python: ten years from Guido to a team</span></a></li>
   <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#bitcoin-2009-2012"><img src="{{ '/assets/img/repolapse/gallery/bitcoin-2009-2012.jpg' | relative_url }}" alt="Bitcoin as colonies in a petri dish" loading="lazy"><span>Bitcoin: from one author to a community</span></a></li>
 </ul>
 
