@@ -178,6 +178,47 @@
     else { frameBox.requestFullscreen(); track('repolapse_fullscreen'); }
   });
 
+  // A tip about the gear, shown on the first visit only. The page remembers in this browser
+  // (localStorage) that it was closed; nothing is sent anywhere.
+  var tip = $('rl-tip');
+  var TIP_KEY = 'repolapse-gallery-tip-seen';
+  function tipSeen() { try { return localStorage.getItem(TIP_KEY) === '1'; } catch (e) { return true; } }
+  function closeTip() {
+    tip.hidden = true;
+    try { localStorage.setItem(TIP_KEY, '1'); } catch (e) { /* private mode: show it again next time */ }
+  }
+  // The player is on the same site, so the tip can find the gear and point at it, and close
+  // when the gear is used. With a player from another site the tip keeps its place from the CSS.
+  function gear() {
+    try { return frame.contentDocument && frame.contentDocument.getElementById('options-button'); } catch (e) { return null; }
+  }
+  function placeTip() {
+    var g = gear();
+    if (!g || tip.hidden) return;
+    var r = g.getBoundingClientRect();
+    if (!r.width) return;
+    var box = frameBox.getBoundingClientRect();
+    tip.style.bottom = Math.max(0, box.height - r.top + 10) + 'px';
+    // The arrow is 23px from the right edge of the tip: put it over the middle of the gear.
+    tip.style.right = Math.max(4, box.width - (r.left + r.width / 2) - 23) + 'px';
+    if (!g.dataset.rlTip) {
+      g.dataset.rlTip = '1';
+      g.addEventListener('click', closeTip);
+    }
+  }
+  if (tip && !tipSeen()) {
+    // The player's bar can move while the history loads: follow it while the tip is open.
+    setTimeout(function () {
+      tip.hidden = false;
+      placeTip();
+      var follow = setInterval(function () { if (tip.hidden) clearInterval(follow); else placeTip(); }, 500);
+    }, 1500);
+    frame.addEventListener('load', function () { setTimeout(placeTip, 300); });
+    window.addEventListener('resize', placeTip);
+    $('rl-tip-ok').addEventListener('click', closeTip);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !tip.hidden) closeTip(); });
+  }
+
   els.filter.addEventListener('input', render);
   els.sort.addEventListener('change', render);
 

@@ -36,7 +36,15 @@ repolapse is one binary that reads `git log` and draws the replay in your termin
 
 ## Three ways to see a history
 
-The same history, in each view. Click one to read about it.
+<div class="rl-hero">
+  <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/img/repolapse/three-views-poster.jpg' | relative_url }}"
+         aria-label="The first years of Bitcoin replayed three times: as a city skyline, as a treemap and as colonies in a petri dish">
+    <source src="{{ '/assets/img/repolapse/three-views.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <p class="rl-caption">Bitcoin from 2009 to 2012, replayed as a skyline, then as a treemap, then as a petri dish: five seconds each.</p>
+</div>
+
+Click a view to read about it.
 
 <ul class="rl-views">
   <li><a href="{{ '/projects/repolapse/views/skyline/' | relative_url }}"><img src="{{ '/assets/img/repolapse/view-skyline-postgres.jpg' | relative_url }}" alt="PostgreSQL as a city skyline" loading="lazy"><strong>Skyline</strong><span>Directories are buildings.</span></a></li>
@@ -44,14 +52,14 @@ The same history, in each view. Click one to read about it.
   <li><a href="{{ '/projects/repolapse/views/petri/' | relative_url }}"><img src="{{ '/assets/img/repolapse/view-petri-postgres.jpg' | relative_url }}" alt="PostgreSQL as petri colonies" loading="lazy"><strong>Petri</strong><span>Territories are colonies.</span></a></li>
 </ul>
 
-## Very different cities
+## From the gallery
 
-Each of these is the last picture of a replay. Click one to watch it.
+Three of the stories in the gallery. Click one to watch it.
 
 <ul class="rl-strip">
-  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#redis"><img src="{{ '/assets/img/repolapse/gallery/redis.jpg' | relative_url }}" alt="The city of Redis" loading="lazy"><span>Redis</span></a></li>
-  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#postgres"><img src="{{ '/assets/img/repolapse/gallery/postgres.jpg' | relative_url }}" alt="The city of PostgreSQL" loading="lazy"><span>PostgreSQL</span></a></li>
-  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#awesome"><img src="{{ '/assets/img/repolapse/gallery/awesome.jpg' | relative_url }}" alt="The city of the awesome list" loading="lazy"><span>awesome</span></a></li>
+  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#sqlite"><img src="{{ '/assets/img/repolapse/gallery/sqlite.jpg' | relative_url }}" alt="SQLite as a city: the test directory is a skyscraper" loading="lazy"><span>SQLite: a skyscraper of tests</span></a></li>
+  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#terraform-2016-2017"><img src="{{ '/assets/img/repolapse/gallery/terraform-2016-2017.jpg' | relative_url }}" alt="Terraform as a city after its providers left" loading="lazy"><span>Terraform: the providers move out</span></a></li>
+  <li><a href="{{ '/projects/repolapse/gallery/' | relative_url }}#bitcoin-2009-2012"><img src="{{ '/assets/img/repolapse/gallery/bitcoin-2009-2012.jpg' | relative_url }}" alt="Bitcoin as colonies in a petri dish" loading="lazy"><span>Bitcoin: from one author to a community</span></a></li>
 </ul>
 
 ## Where to go next
@@ -60,6 +68,6 @@ Each of these is the last picture of a replay. Click one to watch it.
 - [Share your history]({{ '/projects/repolapse/share/' | relative_url }}): publish the file of your own repository, even a private one, and make a link to it.
 - [Reference]({{ '/projects/repolapse/reference/' | relative_url }}): every option, panel and link parameter.
 - [Install and try it]({{ '/projects/repolapse/install/' | relative_url }}): Homebrew, Scoop, Go or a plain binary, and a first replay in a minute.
-- [The gallery]({{ '/projects/repolapse/gallery/' | relative_url }}): fourteen histories of well-known projects, with a note on what to watch in each.
+- [The gallery]({{ '/projects/repolapse/gallery/' | relative_url }}): sixteen histories of well-known projects, with a note on what to watch in each.
 - [The story behind it]({{ '/ergo-skyline/' | relative_url }}): the blog post where five AI models were asked to build this kind of program from the same brief.
 - [Source code and issues](https://github.com/ctaverna/repolapse). It is open source, under the MIT license.
